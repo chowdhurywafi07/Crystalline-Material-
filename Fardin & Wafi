@@ -1,35 +1,40 @@
+"""
+EPM Assignment for crystal structure
+Group-7 (Batch--57)
+ID:241-141-001
+   241-141-010
+"""
+
 import math
 
-def calculate_properties():
-    # Prompt user for crystal structure type
-    crystal_structure = input("Enter the type of crystal structure (BCC or FCC): ").strip().upper()
-    
-    # Validate input
-    if crystal_structure not in ["BCC", "FCC"]:
-        print("Invalid input. Please enter 'BCC' or 'FCC'.")
-        return
+structure = input("write crystal structure (BCC or FCC): ").strip().upper()
 
-    # Prompt user for required parameters
-    density = float(input("Enter the density of the material (in kg/m³): "))
-    atomic_mass = float(input("Enter the atomic mass (in kg/mol): "))
-    avogadro_number = float(input("Enter Avogadro's number (in atoms/mol): "))
+if structure not in ["BCC", "FCC"]:
+    print("Error: Only allow 'BCC' or 'FCC'.")
+    exit()
 
-    # Calculate atomic radius (R)
-    R = (atomic_mass / (density * avogadro_number)) ** (1/3)
+#Data input
+density = float(input("write the density (kg/m³):"))
+atomic_mass = float(input("write the atomic mass (kg/mol):"))
+Na_number = float(input("write Na number (atoms/mol):"))
 
-    # Calculate lattice parameter (a) based on crystal structure
-    if crystal_structure == "BCC":
-        a = (4 * R) / math.sqrt(3)
-    else:  # FCC
-        a = (4 * R) / math.sqrt(2)
 
-    # Calculate atomic concentration (in atoms/cm³)
-    atomic_concentration = (density * avogadro_number) / atomic_mass * 1e-6  # Convert from m³ to cm³
+if structure == "BCC":
+    n = 2
+elif structure == "FCC":
+    n = 4
 
-    # Display results
-    print(f"Lattice parameter (a): {a:.4f} m")
-    print(f"Atomic radius (R): {R:.4f} m")
-    print(f"Atomic concentration: {atomic_concentration:.4f} atoms/cm³")
 
-# Execute the function
-calculate_properties()
+a = ((n * atomic_mass) / (density * Na_number)) ** (1 / 3)
+
+
+if structure == "BCC":
+    R = (math.sqrt(3) * a) / 4
+elif structure == "FCC":
+    R = (math.sqrt(2) * a) / 4
+
+atomic_concentration = n / (a ** 3) / 1e6
+
+print(f"Lattice parameter (a): {a:.6e} m")
+print(f"Atomic radius (R): {R:.6e} m")
+print(f"Atomic concentration: {atomic_concentration:.6e} atoms/cm³")
