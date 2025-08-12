@@ -1,0 +1,35 @@
+import math
+
+def calculate_properties():
+    # Prompt user for crystal structure type
+    crystal_structure = input("Enter the type of crystal structure (BCC or FCC): ").strip().upper()
+    
+    # Validate input
+    if crystal_structure not in ["BCC", "FCC"]:
+        print("Invalid input. Please enter 'BCC' or 'FCC'.")
+        return
+
+    # Prompt user for required parameters
+    density = float(input("Enter the density of the material (in kg/m³): "))
+    atomic_mass = float(input("Enter the atomic mass (in kg/mol): "))
+    avogadro_number = float(input("Enter Avogadro's number (in atoms/mol): "))
+
+    # Calculate atomic radius (R)
+    R = (atomic_mass / (density * avogadro_number)) ** (1/3)
+
+    # Calculate lattice parameter (a) based on crystal structure
+    if crystal_structure == "BCC":
+        a = (4 * R) / math.sqrt(3)
+    else:  # FCC
+        a = (4 * R) / math.sqrt(2)
+
+    # Calculate atomic concentration (in atoms/cm³)
+    atomic_concentration = (density * avogadro_number) / atomic_mass * 1e-6  # Convert from m³ to cm³
+
+    # Display results
+    print(f"Lattice parameter (a): {a:.4f} m")
+    print(f"Atomic radius (R): {R:.4f} m")
+    print(f"Atomic concentration: {atomic_concentration:.4f} atoms/cm³")
+
+# Execute the function
+calculate_properties()
